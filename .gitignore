@@ -1,4 +1,12 @@
-research-linux-amd64
-research.sqlite*
-build/
-assets/tailwindcss
+# This public Pages repository must not contain private library data or secrets.
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local operating-system files.
+.DS_Store
