@@ -1,55 +1,36 @@
-<div align="center">
-  <h1>ResearchPocket</h1>
-  <p>
-    <strong>A template repository to deploy your research pocket on github pages</strong>
-  </p>
-  <p>
-    <a href="https://github.com/ResearchPocket/ResearchPocket">ResearchPocket</a>
-    |
-    <a href="https://researchpocket.github.io/my-list/">Demo</a>
-  </p>
-<h2> My Research List </h2>
-</div>
+# my-list (V1 retired)
 
+`my-list` was the GitHub Pages companion for the original Pocket-backed
+ResearchPocket workflow. That deployment path is retired and must not be used
+to fetch or publish a personal library.
 
-### Getting Started
+The repository now deploys only a checked-in, credential-free notice from
+[`site/`](site/). The workflow does not download ResearchPocket, access Pocket,
+open a database, or read repository secrets.
 
-As of now we only support [GetPocket](https://getpocket.com) as a source for
-your research list.
+Development continues in:
 
-1. Get the `consumer_key` and `access_token` from Pocket
+- [ResearchPocket V2](https://github.com/ResearchPocket/ResearchPocket)
+- [ResearchPocket V2 project](https://github.com/orgs/ResearchPocket/projects/2)
 
-   - Create a new Pocket consumer key: https://getpocket.com/developer/apps/new
-   - Get the [ResearchPocket](https://github.com/ResearchPocket/ResearchPocket) Cli
-     - Use cargo: `cargo install research`
-     - Alternatively you can use the lateset GitHub releases binary for your
-       platform
-   - Initialize a database locally with the Cli
-     - `research init .`
-   - Get your access_token with the Cli
-     - `research auth --key <consumer_key>`
+V2 is being designed around human-first knowledge management, private-by-default
+storage, local ownership, and application-level conflict resolution. Git may be
+used as storage and transport, but Git merges are not the synchronization model.
 
-2. Create a new repository from this template
+## Safety for existing forks
 
-   - Click on the `Use this template` button
-   - Fill in the repository name and description
+If you previously used this template:
 
-3. Set up GitHub action workflow in your repository
+1. Remove old Pocket keys or tokens from **Settings → Secrets and variables →
+   Actions**.
+2. Replace the old deployment workflow with the one in this repository.
+3. Never commit a database, export, token, or other private library data to the
+   Pages repository.
+4. Review the repository history separately if private data was ever committed;
+   deleting the current file does not remove it from history.
 
-   - Set the `CONSUMER_KEY` and `ACCESS_TOKEN` secrets in your repository
-     settings
-     - Go to `Settings` -> `Secrets and variables` -> `Actions` ->
-       `New repository secret`
-     - Create two secrets: `CONSUMER_KEY` and `ACCESS_TOKEN` with the values you
-       got from Pocket
-     - Enable Github pages deployment in the repository settings
-       - Go to `Settings` -> `Pages` -> `Source` and set it to `GitHub Actions`
+## Static notice
 
-4. Now you can manually run the workflow to deploy the site through a workflow
-   dispatch which you can find in the `Actions` tab
-
-   - Click on the `Run workflow` button
-   - Select the `Deploy` workflow and click on the `Run workflow` button
-
-5. The site will be available at
-   `https://<username>.github.io/<repository-name>` ✨
+There is no build system or runtime dependency. Open [`site/index.html`](site/index.html)
+in a browser to inspect the notice locally. GitHub Actions publishes that
+directory unchanged.
